@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Victoria Yendis — Nail Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0808; --surface:#141011; --line:#2a2022; --text:#f6ede9; --muted:#a8979b; --rose:#ff3d9a; --rose-deep:#e0157a; --glow:0 0 10px rgba(255,61,154,.55),0 0 28px rgba(255,61,154,.25); --gold:#d4b07a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{color:var(--text);font-family:Manrope,system-ui,sans-serif;line-height:1.6;background-color:#0b0a0b;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+      repeating-linear-gradient(115deg, rgba(255,255,255,.028) 0 1px, transparent 1px 9px),
+      linear-gradient(160deg, #1a1416 0%, #0b0a0b 38%, #050505 62%, #141012 100%);
+    background-attachment:fixed}
+  img{display:block;max-width:100%}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+  h1,h2,h3{font-family:"Cormorant Garamond",serif;font-weight:600;line-height:1.05}
+  .eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700}
+
+  /* HERO */
+  .hero{padding:96px 28px 104px}
+  .hero p.lead{max-width:44ch !important}
+  .hero h1{font-size:clamp(56px,8vw,108px);color:var(--text);margin:14px 0 18px}
+  .hero h1 em{font-style:italic;color:var(--rose);text-shadow:var(--glow)}
+  .hero p.lead{font-size:19px;max-width:30ch;color:var(--muted)}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+  .tags span{border:1px solid rgba(255,61,154,.6);color:var(--rose);box-shadow:0 0 10px rgba(255,61,154,.18);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:500}
+  .portrait{position:relative}
+  .portrait .frame{aspect-ratio:4/5;border-radius:220px 220px 24px 24px;overflow:hidden;background:#1d1517;box-shadow:0 0 0 1px rgba(212,176,122,.35),0 40px 80px -30px rgba(255,61,154,.35)}
+  .portrait img{width:100%;height:100%;object-fit:cover}
+  .portrait .badge{position:absolute;bottom:-22px;left:-22px;background:var(--gold);color:var(--bg);border-radius:50%;width:132px;height:132px;display:grid;place-items:center;text-align:center;font-family:"Cormorant Garamond",serif;font-size:20px;font-weight:600;font-style:italic;line-height:1.1;transform:rotate(-8deg)}
+
+  /* SOBRE */
+  section{padding:88px 0;border-top:1px solid var(--line)}
+  .about{background:rgba(20,16,17,.55)}
+  .about .grid{display:grid;grid-template-columns:1fr 1.4fr;gap:56px}
+  .about h2{font-size:clamp(40px,5vw,64px)}
+  .about .avatar{width:220px;height:220px;border-radius:50%;object-fit:cover;margin-top:32px;border:4px solid var(--rose);box-shadow:0 0 22px rgba(255,61,154,.55),0 0 60px rgba(255,61,154,.25)}
+  .about p{font-size:17px;color:#e2d6d2;margin-bottom:16px}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px;border-top:1px solid var(--line);padding-top:28px}
+  .facts b{display:block;font-family:"Cormorant Garamond",serif;font-size:34px;font-weight:600;color:var(--rose);text-shadow:var(--glow)}
+  .facts small{font-size:13px;color:var(--muted)}
+
+  /* SERVIÇOS */
+  .services h2{font-size:clamp(40px,5vw,64px);margin:10px 0 44px}
+  .svc{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+  .svc div{background:rgba(10,8,8,.82);padding:30px 28px}
+  .svc h3{font-size:28px;color:var(--text);margin-bottom:8px}
+  .svc p{color:var(--muted);font-size:15px}
+  .svc .n{font-size:12px;color:var(--gold);font-weight:700;letter-spacing:.15em}
+
+  /* PORTFÓLIO */
+  .work{background:rgba(20,16,17,.55)}
+  .work h2{font-size:clamp(40px,5vw,64px);margin:10px 0 48px}
+  .piece{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-bottom:84px}
+  .piece:last-child{margin-bottom:0}
+  .piece:nth-child(even) .media{order:2}
+  .piece .media{border-radius:20px;overflow:hidden;background:#000;box-shadow:0 0 0 1px var(--line),0 30px 60px -34px rgba(0,0,0,.9)}
+  .piece .media img{width:100%;max-height:620px;object-fit:cover}
+  .piece h3{font-size:42px;color:var(--text);margin:8px 0 14px}
+  .piece p{color:#e2d6d2;font-size:16px;margin-bottom:12px}
+  .piece ul{list-style:none;margin-top:18px;display:grid;gap:8px}
+  .piece li{font-size:14px;color:var(--muted);padding-left:22px;position:relative}
+  .piece li::before{content:"";position:absolute;left:0;top:9px;width:10px;height:10px;border-radius:50%;background:var(--rose);box-shadow:0 0 8px var(--rose)}
+  .piece .src{font-size:12px;color:var(--muted);margin-top:16px}
+  .piece .src a{color:var(--rose)}
+
+  /* AGENDAMENTO */
+  .booking .grid{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:start}
+  .booking h2{font-size:clamp(44px,6vw,76px);margin:12px 0 18px}
+  .booking h2 em{font-style:italic;color:var(--rose);text-shadow:var(--glow)}
+  .booking .intro p{color:var(--muted);max-width:40ch;margin-bottom:22px}
+  .booking .wa{display:inline-flex;align-items:center;gap:10px;color:var(--text);font-weight:700;text-decoration:none;font-size:18px}
+  .booking .wa span{color:var(--rose);text-shadow:var(--glow)}
+  .booking .note{font-size:13px;color:var(--muted);margin-top:14px}
+  form.book{background:rgba(20,16,17,.85);border:1px solid rgba(255,61,154,.35);border-radius:24px;padding:32px;box-shadow:0 0 40px -10px rgba(255,61,154,.25);display:grid;gap:18px}
+  form.book .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  form.book label{display:grid;gap:6px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}
+  form.book input,form.book select,form.book textarea{font:inherit;font-size:16px;letter-spacing:0;text-transform:none;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:13px 14px;outline:none;transition:border-color .2s,box-shadow .2s;color-scheme:dark}
+  form.book input:focus,form.book select:focus,form.book textarea:focus{border-color:var(--rose);box-shadow:0 0 0 3px rgba(255,61,154,.18)}
+  form.book textarea{min-height:90px;resize:vertical}
+  .btn{display:inline-block;border:0;cursor:pointer;font:inherit;background:var(--rose);color:#fff;text-decoration:none;padding:17px 30px;border-radius:999px;font-weight:700;letter-spacing:.04em;font-size:16px;box-shadow:0 0 18px rgba(255,61,154,.55);transition:transform .15s,box-shadow .2s}
+  .btn:hover{transform:translateY(-1px);box-shadow:0 0 28px rgba(255,61,154,.75)}
+  form.book .btn{width:100%}
+  form.book .err{color:var(--rose);font-size:14px;min-height:1em}
+  footer{text-align:center;padding:28px;font-size:12px;color:var(--muted);border-top:1px solid var(--line)}
+
+  @media (max-width:820px){
+    .hero,.about .grid,.piece{grid-template-columns:1fr}
+    .piece:nth-child(even) .media{order:0}
+    .svc{grid-template-columns:1fr}
+    .booking .grid,form.book .row{grid-template-columns:1fr}
+    .portrait .badge{left:10px;width:110px;height:110px;font-size:17px}
+  }
+  /* IDIOMAS */
+  .lang{position:fixed;top:16px;right:20px;z-index:50;display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(10,8,8,.72);border:1px solid rgba(255,61,154,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 0 18px rgba(255,61,154,.15)}
+  .lang button{font:inherit;font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--muted);background:transparent;border:0;border-radius:999px;padding:7px 13px;cursor:pointer;transition:color .2s,background .2s}
+  .lang button:hover{color:var(--text)}
+  .lang button[aria-pressed="true"]{background:var(--rose);color:#fff;box-shadow:0 0 12px rgba(255,61,154,.6)}
+</style>
+</head>
+<body>
+
+<nav class="lang" aria-label="Idioma / Language / Idioma">
+  <button type="button" data-lang="pt" aria-pressed="true">PT</button>
+  <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  <button type="button" data-lang="es" aria-pressed="false">ES</button>
+</nav>
+
+<header class="wrap hero">
+  <div>
+    <span class="eyebrow" data-i18n="hero.eyebrow">Nail Designer · Joinville / SC</span>
+    <h1>Victoria <em>Yendis</em></h1>
+    <p class="lead" data-i18n="hero.lead">Unhas em gel com acabamento delicado, formatos alongados e nail art feita à mão: do francesinha clássico ao glitter e às pedrarias.</p>
+    <div class="tags">
+      <span data-i18n="s.gel">Alongamento em gel</span><span data-i18n="s.tips">Gel na tips</span><span data-i18n="s.french">Francesinha</span><span data-i18n="s.art">Nail art</span><span data-i18n="s.encap">Encapsuladas</span><span data-i18n="s.strass">Strass &amp; glitter</span>
+    </div>
+    <a class="btn" href="#agendar" style="margin-top:34px" data-i18n="hero.cta">Agendar horário</a>
+  </div>
+</header>
+
+<section class="about">
+  <div class="wrap grid">
+    <div>
+      <span class="eyebrow" data-i18n="about.eyebrow">Sobre</span>
+      <h2 data-i18n="about.title">Da Venezuela para Joinville, com pincel na mão.</h2>
+      <img class="avatar" src="perfil.jpg" alt="Victoria Yendis">
+    </div>
+    <div>
+      <p data-i18n="about.p1">Victoria Yendis é nail designer venezuelana radicada em Joinville (SC). O trabalho dela mistura técnica de alongamento em gel com um olhar feminino e detalhista: tons nude e rosados, curvaturas bem construídas e decorações pensadas unha por unha.</p>
+      <p data-i18n="about.p2">Cada cliente sai com um conjunto exclusivo: base natural e elegante para o dia a dia, ou peças de destaque com glitter, pedrarias e estampas para ocasiões especiais.</p>
+      <div class="facts">
+        <div><b>Venezuela</b><small data-i18n="about.f1">Venezuelana no Brasil</small></div>
+        <div><b>Gel</b><small data-i18n="about.f2">Especialidade em alongamento</small></div>
+        <div><b>Joinville</b><small data-i18n="about.f3">Atendimento em SC</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="svc.eyebrow">Serviços</span>
+    <h2 data-i18n="svc.title">O que ela faz</h2>
+    <div class="svc">
+      <div><span class="n">01</span><h3 data-i18n="s.gel">Alongamento em gel</h3><p data-i18n="svc.d1">Construção em gel na tips para unhas longas, resistentes e com curvatura uniforme, nos formatos amendoado, bailarina e quadrado.</p></div>
+      <div><span class="n">02</span><h3 data-i18n="s.french">Francesinha</h3><p data-i18n="svc.d2">Francesa clássica com ponta branca bem definida, também em versão invertida e com contorno metálico.</p></div>
+      <div><span class="n">03</span><h3 data-i18n="svc.h3">Nail art à mão</h3><p data-i18n="svc.d3">Estampas como oncinha, linhas finas, marmorizado e degradê, pintadas à mão.</p></div>
+      <div><span class="n">04</span><h3 data-i18n="s.encap">Encapsuladas</h3><p data-i18n="svc.d4">Folha de ouro, flores secas e glitter selados dentro do gel, com efeito translúcido.</p></div>
+      <div><span class="n">05</span><h3 data-i18n="svc.h5">Strass &amp; aplicações</h3><p data-i18n="svc.d5">Pedrarias e pontos de luz aplicados com precisão, do detalhe discreto ao conjunto de festa.</p></div>
+      <div><span class="n">06</span><h3 data-i18n="s.maint">Manutenção</h3><p data-i18n="svc.d6">Manutenção periódica do alongamento para manter estrutura, brilho e saúde da unha natural.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="work">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="work.eyebrow">Portfólio</span>
+    <h2 data-i18n="work.title">Trabalhos em destaque</h2>
+
+    <article class="piece">
+      <div class="media"><img src="unhas_DG13x1ZRDEF.jpg" alt="Victoria Yendis nail art"></div>
+      <div>
+        <span class="eyebrow" data-i18n="work.date">Mar 2025</span>
+        <h3 data-i18n="w1.t">Amendoada nude com encapsulado</h3>
+        <p data-i18n="w1.d">Alongamento amendoado longo em base nude rosada, com francesinha fina em branco nas pontas. Duas unhas de destaque trazem encapsulado de folhas e flores douradas, finalizadas com pontos de strass.</p>
+        <ul><li data-i18n="w1.l1">Formato: amendoado longo</li><li data-i18n="w1.l2">Técnica: gel + encapsulado</li><li data-i18n="w1.l3">Detalhes: francesinha fina, folha de ouro, strass</li></ul>
+        <p class="src"><span data-i18n="work.pub">Publicado em</span> <a href="https://www.instagram.com/victoriayendis22/p/DG13x1ZRDEF/">@victoriayendis22</a></p>
+      </div>
+    </article>
+
+    <article class="piece">
+      <div class="media"><img src="unhas_reel_DHgeV2nx6tc.jpg" alt="Victoria Yendis nail art"></div>
+      <div>
+        <span class="eyebrow" data-i18n="work.date">Mar 2025</span>
+        <h3 data-i18n="w2.t">Francesinha bailarina com glitter</h3>
+        <p data-i18n="w2.d">Alongamento em gel na tips no formato bailarina, com francesa branca larga e base nude. As unhas de destaque levam glitter dourado e pequenos pontos de brilho, para um resultado sofisticado e de festa.</p>
+        <ul><li data-i18n="w2.l1">Formato: bailarina / quadrado longo</li><li data-i18n="w2.l2">Técnica: gel na tips</li><li data-i18n="w2.l3">Detalhes: francesa larga, glitter dourado</li></ul>
+        <p class="src"><span data-i18n="work.pub">Publicado em</span> <a href="https://www.instagram.com/victoriayendis22/reel/DHgeV2nx6tc/">@victoriayendis22</a> · #alongamentoemgelnatips</p>
+      </div>
+    </article>
+
+    <article class="piece">
+      <div class="media"><img src="unhas_reel_DHLMykbRNUv.jpg" alt="Victoria Yendis nail art"></div>
+      <div>
+        <span class="eyebrow" data-i18n="work.date">Mar 2025</span>
+        <h3 data-i18n="w3.t">Pink glam: degradê, glitter e marmorizado</h3>
+        <p data-i18n="w3.d">Conjunto amendoado em tons de rosa: degradê pink com linhas finas, glitter pink cheio e uma unha encapsulada com flocos dourados. Cada dedo tem um efeito diferente, mas a paleta mantém o conjunto unido.</p>
+        <ul><li data-i18n="w3.l1">Formato: amendoado</li><li data-i18n="w3.l2">Técnica: alongamento em gel</li><li data-i18n="w3.l3">Detalhes: degradê, glitter, linhas, encapsulado</li></ul>
+        <p class="src"><span data-i18n="work.pub">Publicado em</span> <a href="https://www.instagram.com/victoriayendis22/reel/DHLMykbRNUv/">@victoriayendis22</a> · #alongamento</p>
+      </div>
+    </article>
+
+    <article class="piece">
+      <div class="media"><img src="unhas_reel_DHFO8Hzx3We.jpg" alt="Victoria Yendis nail art"></div>
+      <div>
+        <span class="eyebrow" data-i18n="work.date">Mar 2025</span>
+        <h3 data-i18n="w4.t">Preto, nude e oncinha</h3>
+        <p data-i18n="w4.d">Unhas quadradas longas combinando preto brilhante, nude com francesinha invertida em contorno preto e estampa de oncinha em preto e branco.</p>
+        <ul><li data-i18n="w4.l1">Formato: quadrado longo (coffin)</li><li data-i18n="w3.l2">Técnica: alongamento em gel</li><li data-i18n="w4.l3">Detalhes: oncinha à mão, contorno, preto sólido</li></ul>
+        <p class="src"><span data-i18n="work.pub">Publicado em</span> <a href="https://www.instagram.com/victoriayendis22/reel/DHFO8Hzx3We/">@victoriayendis22</a></p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="booking" id="agendar">
+  <div class="wrap grid">
+    <div class="intro">
+      <span class="eyebrow" data-i18n="bk.eyebrow">Agendamento</span>
+      <h2 data-i18n="bk.title">Agende seu <em>horário</em></h2>
+      <p data-i18n="bk.intro">Escolha o serviço, o dia e o horário que preferir. Ao enviar, o pedido vai direto para o WhatsApp da Victoria, que confirma o horário com você.</p>
+      <a class="wa" href="https://wa.me/559584067195" target="_blank" rel="noopener">WhatsApp <span>+55 95 8406-7195</span></a>
+      <p class="note"><span data-i18n="bk.note">Atendimento em Joinville/SC · também no Instagram</span> <a href="https://www.instagram.com/victoriayendis22/" style="color:var(--rose)">@victoriayendis22</a></p>
+    </div>
+    <form class="book" id="bookForm" novalidate>
+      <label><span data-i18n="bk.name">Seu nome</span><input name="nome" autocomplete="name" data-i18n-ph="bk.nameph" placeholder="Como podemos te chamar?" required></label>
+      <label><span data-i18n="bk.svc">Serviço</span>
+        <select name="servico" required>
+          <option value="" data-i18n="bk.svcph">Escolha um serviço</option>
+          <option value="Alongamento em gel" data-i18n="s.gel">Alongamento em gel</option>
+          <option value="Gel na tips" data-i18n="s.tips">Gel na tips</option>
+          <option value="Francesinha" data-i18n="s.french">Francesinha</option>
+          <option value="Nail art" data-i18n="s.art">Nail art</option>
+          <option value="Encapsuladas" data-i18n="s.encap">Encapsuladas</option>
+          <option value="Strass &amp; glitter" data-i18n="s.strass">Strass &amp; glitter</option>
+          <option value="Manutenção" data-i18n="s.maint">Manutenção</option>
+        </select>
+      </label>
+      <div class="row">
+        <label><span data-i18n="bk.date">Data</span><input type="date" name="data" required></label>
+        <label><span data-i18n="bk.time">Horário</span>
+          <select name="hora" required>
+            <option value="" data-i18n="bk.timeph">Escolha</option>
+            <option>08:00</option><option>09:00</option><option>10:00</option><option>11:00</option>
+            <option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option>
+            <option>17:00</option><option>18:00</option><option>19:00</option>
+          </select>
+        </label>
+      </div>
+      <label><span data-i18n="bk.obs">Observações (opcional)</span><textarea name="obs" data-i18n-ph="bk.obsph" placeholder="Formato, cor, referência de unha..."></textarea></label>
+      <p class="err" id="bookErr"></p>
+      <button class="btn" type="submit" data-i18n="bk.send">Enviar pedido pelo WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<footer>Victoria Yendis · Nail Designer · Joinville/SC</footer>
+
+<script>
+(function(){
+  var T={
+    en:{
+      'hero.eyebrow':'Nail Designer · Joinville / SC · Brazil',
+      'hero.lead':'Gel nails with a delicate finish, long shapes and hand-painted nail art: from classic French tips to glitter and rhinestones.',
+      'hero.cta':'Book an appointment',
+      's.gel':'Gel extensions','s.tips':'Gel on tips','s.french':'French tips','s.art':'Nail art','s.encap':'Encapsulated nails','s.strass':'Rhinestones &amp; glitter','s.maint':'Maintenance',
+      'about.eyebrow':'About',
+      'about.title':'From Venezuela to Joinville, brush in hand.',
+      'about.p1':'Victoria Yendis is a Venezuelan nail designer based in Joinville, Brazil. Her work blends gel extension technique with a feminine, detail-driven eye: nude and pink tones, well-built curves and decorations planned nail by nail.',
+      'about.p2':'Every client leaves with a one-of-a-kind set: a natural, elegant base for everyday wear, or statement pieces with glitter, rhinestones and prints for special occasions.',
+      'about.f1':'Venezuelan in Brazil','about.f2':'Extension specialist','about.f3':'Based in Santa Catarina',
+      'svc.eyebrow':'Services','svc.title':'What she does',
+      'svc.d1':'Gel-on-tips builds for long, strong nails with an even curve, in almond, ballerina and square shapes.',
+      'svc.d2':'Classic French with a crisp white tip, also in reverse and with metallic outlines.',
+      'svc.h3':'Hand-painted nail art',
+      'svc.d3':'Leopard print, fine lines, marble and ombré, all painted by hand.',
+      'svc.d4':'Gold leaf, dried flowers and glitter sealed inside the gel for a translucent effect.',
+      'svc.h5':'Rhinestones &amp; embellishments',
+      'svc.d5':'Stones and sparkle applied with precision, from a subtle accent to a full party set.',
+      'svc.d6':'Regular extension maintenance to keep structure, shine and natural nail health.',
+      'work.eyebrow':'Portfolio','work.title':'Featured work','work.date':'Mar 2025','work.pub':'Posted on',
+      'w1.t':'Nude almond with encapsulated gold',
+      'w1.d':'Long almond extensions on a rosy nude base with a fine white French tip. Two accent nails carry encapsulated gold leaves and flowers, finished with rhinestone dots.',
+      'w1.l1':'Shape: long almond','w1.l2':'Technique: gel + encapsulation','w1.l3':'Details: fine French, gold leaf, rhinestones',
+      'w2.t':'Ballerina French with glitter',
+      'w2.d':'Gel-on-tips in a ballerina shape with a wide white French tip and nude base. Accent nails feature gold glitter and tiny sparkles for a sophisticated, party-ready look.',
+      'w2.l1':'Shape: ballerina / long square','w2.l2':'Technique: gel on tips','w2.l3':'Details: wide French, gold glitter',
+      'w3.t':'Pink glam: ombré, glitter and marble',
+      'w3.d':'An almond set in shades of pink: pink ombré with fine lines, full pink glitter and one nail encapsulated with gold flakes. Each finger has its own effect, while the palette ties the set together.',
+      'w3.l1':'Shape: almond','w3.l2':'Technique: gel extensions','w3.l3':'Details: ombré, glitter, lines, encapsulation',
+      'w4.t':'Black, nude and leopard',
+      'w4.d':'Long square nails combining glossy black, nude with a reverse French black outline, and black-and-white leopard print.',
+      'w4.l1':'Shape: long square (coffin)','w4.l3':'Details: hand-painted leopard, outline, solid black',
+      'bk.eyebrow':'Booking','bk.title':'Book your <em>appointment</em>',
+      'bk.intro':'Pick the service, day and time you prefer. When you send it, the request goes straight to Victoria\'s WhatsApp and she will confirm your appointment.',
+      'bk.note':'Appointments in Joinville, Brazil · also on Instagram',
+      'bk.name':'Your name','bk.nameph':'What should we call you?','bk.svc':'Service','bk.svcph':'Choose a service',
+      'bk.date':'Date','bk.time':'Time','bk.timeph':'Choose','bk.obs':'Notes (optional)','bk.obsph':'Shape, color, nail reference...',
+      'bk.send':'Send request via WhatsApp','bk.err':'Please fill in name, service, date and time.'
+    },
+    es:{
+      'hero.eyebrow':'Nail Designer · Joinville / SC · Brasil',
+      'hero.lead':'Uñas en gel con acabado delicado, formas alargadas y nail art hecho a mano: desde la francesa clásica hasta el glitter y la pedrería.',
+      'hero.cta':'Reservar cita',
+      's.gel':'Extensiones en gel','s.tips':'Gel sobre tips','s.french':'Francesa','s.art':'Nail art','s.encap':'Encapsuladas','s.strass':'Strass y glitter','s.maint':'Mantenimiento',
+      'about.eyebrow':'Sobre mí',
+      'about.title':'De Venezuela a Joinville, con el pincel en la mano.',
+      'about.p1':'Victoria Yendis es una nail designer venezolana radicada en Joinville, Brasil. Su trabajo une la técnica de extensiones en gel con una mirada femenina y detallista: tonos nude y rosados, curvaturas bien construidas y decoraciones pensadas uña por uña.',
+      'about.p2':'Cada clienta sale con un set exclusivo: una base natural y elegante para el día a día, o piezas llamativas con glitter, pedrería y estampados para ocasiones especiales.',
+      'about.f1':'Venezolana en Brasil','about.f2':'Especialista en extensiones','about.f3':'Atención en Santa Catarina',
+      'svc.eyebrow':'Servicios','svc.title':'Lo que hace',
+      'svc.d1':'Construcción en gel sobre tips para uñas largas, resistentes y con curvatura uniforme, en formas almendra, bailarina y cuadrada.',
+      'svc.d2':'Francesa clásica con punta blanca bien definida, también invertida y con contorno metálico.',
+      'svc.h3':'Nail art a mano',
+      'svc.d3':'Estampados de leopardo, líneas finas, marmolado y degradado, pintados a mano.',
+      'svc.d4':'Pan de oro, flores secas y glitter sellados dentro del gel, con efecto translúcido.',
+      'svc.h5':'Strass y aplicaciones',
+      'svc.d5':'Pedrería y puntos de luz aplicados con precisión, desde un detalle discreto hasta un set de fiesta.',
+      'svc.d6':'Mantenimiento periódico de las extensiones para conservar la estructura, el brillo y la salud de la uña natural.',
+      'work.eyebrow':'Portafolio','work.title':'Trabajos destacados','work.date':'Mar 2025','work.pub':'Publicado en',
+      'w1.t':'Almendra nude con encapsulado',
+      'w1.d':'Extensiones almendra largas sobre base nude rosada, con francesa fina en blanco. Dos uñas de acento llevan hojas y flores doradas encapsuladas, terminadas con puntos de strass.',
+      'w1.l1':'Forma: almendra larga','w1.l2':'Técnica: gel + encapsulado','w1.l3':'Detalles: francesa fina, pan de oro, strass',
+      'w2.t':'Francesa bailarina con glitter',
+      'w2.d':'Gel sobre tips en forma bailarina, con francesa blanca ancha y base nude. Las uñas de acento llevan glitter dorado y pequeños destellos para un resultado sofisticado y de fiesta.',
+      'w2.l1':'Forma: bailarina / cuadrada larga','w2.l2':'Técnica: gel sobre tips','w2.l3':'Detalles: francesa ancha, glitter dorado',
+      'w3.t':'Pink glam: degradado, glitter y marmolado',
+      'w3.d':'Set almendra en tonos rosa: degradado fucsia con líneas finas, glitter rosa completo y una uña encapsulada con copos dorados. Cada dedo tiene un efecto distinto, pero la paleta mantiene el conjunto unido.',
+      'w3.l1':'Forma: almendra','w3.l2':'Técnica: extensiones en gel','w3.l3':'Detalles: degradado, glitter, líneas, encapsulado',
+      'w4.t':'Negro, nude y leopardo',
+      'w4.d':'Uñas cuadradas largas que combinan negro brillante, nude con francesa invertida en contorno negro y estampado de leopardo en blanco y negro.',
+      'w4.l1':'Forma: cuadrada larga (coffin)','w4.l3':'Detalles: leopardo a mano, contorno, negro sólido',
+      'bk.eyebrow':'Reservas','bk.title':'Reserva tu <em>cita</em>',
+      'bk.intro':'Elige el servicio, el día y la hora que prefieras. Al enviarlo, la solicitud llega directo al WhatsApp de Victoria, que te confirmará la cita.',
+      'bk.note':'Atención en Joinville, Brasil · también en Instagram',
+      'bk.name':'Tu nombre','bk.nameph':'¿Cómo te llamamos?','bk.svc':'Servicio','bk.svcph':'Elige un servicio',
+      'bk.date':'Fecha','bk.time':'Hora','bk.timeph':'Elige','bk.obs':'Observaciones (opcional)','bk.obsph':'Forma, color, referencia de uña...',
+      'bk.send':'Enviar solicitud por WhatsApp','bk.err':'Completa nombre, servicio, fecha y hora.'
+    }
+  };
+  var PT={'bk.err':'Preencha nome, serviço, data e horário.'};
+  document.querySelectorAll('[data-i18n]').forEach(function(el){PT[el.getAttribute('data-i18n')]=el.innerHTML;});
+  document.querySelectorAll('[data-i18n-ph]').forEach(function(el){PT[el.getAttribute('data-i18n-ph')]=el.placeholder;});
+  T.pt=PT;
+  var cur='pt';
+  function setLang(l){
+    if(!T[l]) l='pt'; cur=l;
+    var d=T[l];
+    document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n'); el.innerHTML=(d[k]!==undefined?d[k]:PT[k]);});
+    document.querySelectorAll('[data-i18n-ph]').forEach(function(el){var k=el.getAttribute('data-i18n-ph'); el.placeholder=(d[k]!==undefined?d[k]:PT[k]);});
+    document.documentElement.lang={pt:'pt-BR',en:'en',es:'es'}[l];
+    document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false');});
+    document.getElementById('bookErr').textContent='';
+    try{localStorage.setItem('vy-lang',l);}catch(e){}
+  }
+  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang);});});
+  var saved=null; try{saved=localStorage.getItem('vy-lang');}catch(e){}
+  var nav=(navigator.language||'pt').slice(0,2);
+  setLang(saved||(T[nav]?nav:'pt'));
+
+  // Agendamento: a mensagem chega em português para a Victoria, com o idioma da cliente
+  var NUM='559584067195';
+  var f=document.getElementById('bookForm'), err=document.getElementById('bookErr');
+  var dt=f.elements.data; var t=new Date(); t.setMinutes(t.getMinutes()-t.getTimezoneOffset()); dt.min=t.toISOString().slice(0,10);
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=function(n){return (f.elements[n].value||'').trim()};
+    if(!v('nome')||!v('servico')||!v('data')||!v('hora')){err.textContent=(T[cur]['bk.err']||PT['bk.err']);return;}
+    err.textContent='';
+    var p=v('data').split('-'), data=p[2]+'/'+p[1]+'/'+p[0];
+    var greet={pt:'Olá, Victoria! Quero agendar um horário 💅',en:'Hi Victoria! I would like to book an appointment 💅',es:'¡Hola, Victoria! Quiero reservar una cita 💅'}[cur];
+    var idioma={pt:'Português',en:'Inglês',es:'Espanhol'}[cur];
+    var msg=greet+'\n\n*Nome:* '+v('nome')+'\n*Serviço:* '+v('servico')+'\n*Data:* '+data+'\n*Horário:* '+v('hora')+
+      (v('obs')?'\n*Observações:* '+v('obs'):'')+(cur!=='pt'?'\n*Idioma da cliente:* '+idioma:'');
+    window.open('https://wa.me/'+NUM+'?text='+encodeURIComponent(msg),'_blank');
+  });
+})();
+</script>
+</body>
+</html>
