@@ -29,7 +29,8 @@
   .hero h1 em{font-style:italic;color:var(--rose);text-shadow:var(--glow)}
   .hero p.lead{font-size:19px;max-width:30ch;color:var(--muted)}
   .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
-  .tags span{border:1px solid rgba(255,61,154,.6);color:var(--rose);box-shadow:0 0 10px rgba(255,61,154,.18);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:500}
+  .tags a{text-decoration:none;transition:background .2s,color .2s,box-shadow .2s;border:1px solid rgba(255,61,154,.6);color:var(--rose);box-shadow:0 0 10px rgba(255,61,154,.18);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:500}
+  .tags a:hover,.tags a:focus-visible{background:var(--rose);color:#fff;box-shadow:0 0 16px rgba(255,61,154,.6)}
   .portrait{position:relative}
   .portrait .frame{aspect-ratio:4/5;border-radius:220px 220px 24px 24px;overflow:hidden;background:#1d1517;box-shadow:0 0 0 1px rgba(212,176,122,.35),0 40px 80px -30px rgba(255,61,154,.35)}
   .portrait img{width:100%;height:100%;object-fit:cover}
@@ -50,6 +51,12 @@
   .services h2{font-size:clamp(40px,5vw,64px);margin:10px 0 44px}
   .svc{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
   .svc div{background:rgba(10,8,8,.82);padding:30px 28px}
+  .svc div:last-child:nth-child(3n+1){grid-column:1/-1}
+  .svc div:last-child:nth-child(3n+2){grid-column:span 2}
+  .svc div{scroll-margin-top:90px;transition:background .3s,box-shadow .3s}
+  .svc div:target{background:#2a0f1d;box-shadow:inset 0 0 0 2px var(--rose)}
+  .svc div:target h3{color:var(--rose)}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
   .svc h3{font-size:28px;color:var(--text);margin-bottom:8px}
   .svc p{color:var(--muted);font-size:15px}
   .svc .n{font-size:12px;color:var(--gold);font-weight:700;letter-spacing:.15em}
@@ -94,6 +101,7 @@
     .hero,.about .grid,.piece{grid-template-columns:1fr}
     .piece:nth-child(even) .media{order:0}
     .svc{grid-template-columns:1fr}
+    .svc div:last-child:nth-child(n){grid-column:auto}
     .booking .grid,form.book .row{grid-template-columns:1fr}
     .portrait .badge{left:10px;width:110px;height:110px;font-size:17px}
   }
@@ -118,7 +126,7 @@
     <h1>Victoria <em>Yendis</em></h1>
     <p class="lead" data-i18n="hero.lead">Unhas em gel com acabamento delicado, formatos alongados e nail art feita à mão: do francesinha clássico ao glitter e às pedrarias.</p>
     <div class="tags">
-      <span data-i18n="s.gel">Alongamento em gel</span><span data-i18n="s.tips">Gel na tips</span><span data-i18n="s.french">Francesinha</span><span data-i18n="s.art">Nail art</span><span data-i18n="s.encap">Encapsuladas</span><span data-i18n="s.strass">Strass &amp; glitter</span>
+      <a href="#alongamento" data-i18n="s.gel">Alongamento em gel</a><a href="#banho-em-gel" data-i18n="s.bath">Banho em gel</a><a href="#fibra-de-vidro" data-i18n="s.fiber">Fibra de vidro</a><a href="#alongamento" data-i18n="s.tips">Gel na tips</a><a href="#francesinha" data-i18n="s.french">Francesinha</a><a href="#nail-art" data-i18n="s.art">Nail art</a><a href="#encapsuladas" data-i18n="s.encap">Encapsuladas</a><a href="#strass" data-i18n="s.strass">Strass &amp; glitter</a>
     </div>
     <a class="btn" href="#agendar" style="margin-top:34px" data-i18n="hero.cta">Agendar horário</a>
   </div>
@@ -148,12 +156,14 @@
     <span class="eyebrow" data-i18n="svc.eyebrow">Serviços</span>
     <h2 data-i18n="svc.title">O que ela faz</h2>
     <div class="svc">
-      <div><span class="n">01</span><h3 data-i18n="s.gel">Alongamento em gel</h3><p data-i18n="svc.d1">Construção em gel na tips para unhas longas, resistentes e com curvatura uniforme, nos formatos amendoado, bailarina e quadrado.</p></div>
-      <div><span class="n">02</span><h3 data-i18n="s.french">Francesinha</h3><p data-i18n="svc.d2">Francesa clássica com ponta branca bem definida, também em versão invertida e com contorno metálico.</p></div>
-      <div><span class="n">03</span><h3 data-i18n="svc.h3">Nail art à mão</h3><p data-i18n="svc.d3">Estampas como oncinha, linhas finas, marmorizado e degradê, pintadas à mão.</p></div>
-      <div><span class="n">04</span><h3 data-i18n="s.encap">Encapsuladas</h3><p data-i18n="svc.d4">Folha de ouro, flores secas e glitter selados dentro do gel, com efeito translúcido.</p></div>
-      <div><span class="n">05</span><h3 data-i18n="svc.h5">Strass &amp; aplicações</h3><p data-i18n="svc.d5">Pedrarias e pontos de luz aplicados com precisão, do detalhe discreto ao conjunto de festa.</p></div>
-      <div><span class="n">06</span><h3 data-i18n="s.maint">Manutenção</h3><p data-i18n="svc.d6">Manutenção periódica do alongamento para manter estrutura, brilho e saúde da unha natural.</p></div>
+      <div id="alongamento"><span class="n">01</span><h3 data-i18n="s.gel">Alongamento em gel</h3><p data-i18n="svc.d1">Construção em gel na tips para unhas longas, resistentes e com curvatura uniforme, nos formatos amendoado, bailarina e quadrado.</p></div>
+      <div id="banho-em-gel"><span class="n">02</span><h3 data-i18n="s.bath">Banho em gel</h3><p data-i18n="svc.d7">Proporciona mais firmeza às unhas naturais, deixando-as mais resistentes, alinhadas e com acabamento uniforme. Ideal para quem quer fortalecer sem alongar, mantendo um visual clean e bem cuidado.</p></div>
+      <div id="fibra-de-vidro"><span class="n">03</span><h3 data-i18n="s.fiber">Fibra de vidro</h3><p data-i18n="svc.d8">Técnica que usa fios de fibra selados com gel para alongar as unhas, garantindo resistência, durabilidade e aspecto natural. Ideal para unhas fracas ou roídas.</p></div>
+      <div id="francesinha"><span class="n">04</span><h3 data-i18n="s.french">Francesinha</h3><p data-i18n="svc.d2">Francesa clássica com ponta branca bem definida, também em versão invertida e com contorno metálico.</p></div>
+      <div id="nail-art"><span class="n">05</span><h3 data-i18n="svc.h3">Nail art à mão</h3><p data-i18n="svc.d3">Estampas como oncinha, linhas finas, marmorizado e degradê, pintadas à mão.</p></div>
+      <div id="encapsuladas"><span class="n">06</span><h3 data-i18n="s.encap">Encapsuladas</h3><p data-i18n="svc.d4">Folha de ouro, flores secas e glitter selados dentro do gel, com efeito translúcido.</p></div>
+      <div id="strass"><span class="n">07</span><h3 data-i18n="svc.h5">Strass &amp; aplicações</h3><p data-i18n="svc.d5">Pedrarias e pontos de luz aplicados com precisão, do detalhe discreto ao conjunto de festa.</p></div>
+      <div id="manutencao"><span class="n">08</span><h3 data-i18n="s.maint">Manutenção</h3><p data-i18n="svc.d6">Manutenção periódica do alongamento para manter estrutura, brilho e saúde da unha natural.</p></div>
     </div>
   </div>
 </section>
@@ -162,6 +172,15 @@
   <div class="wrap">
     <span class="eyebrow" data-i18n="work.eyebrow">Portfólio</span>
     <h2 data-i18n="work.title">Trabalhos em destaque</h2>
+
+    <article class="piece">
+      <div class="media"><img src="unhas_azul_glitter.jpg" alt="Unhas amendoadas azuis com glitter, linhas brancas e strass"></div>
+      <div>
+        <h3 data-i18n="w5.t">Azul com glitter e strass</h3>
+        <p data-i18n="w5.d">Conjunto amendoado em tons de azul: degradê com glitter, francesinha azul e uma unha de destaque com linhas brancas finas, finalizada com strass na base.</p>
+        <ul><li data-i18n="w5.l1">Formato: amendoado</li><li data-i18n="w5.l2">Acabamento: degradê com glitter e francesinha azul</li><li data-i18n="w5.l3">Detalhes: linhas brancas, strass</li></ul>
+      </div>
+    </article>
 
     <article class="piece">
       <div class="media"><img src="unhas_DG13x1ZRDEF.jpg" alt="Victoria Yendis nail art"></div>
@@ -224,6 +243,8 @@
         <select name="servico" required>
           <option value="" data-i18n="bk.svcph">Escolha um serviço</option>
           <option value="Alongamento em gel" data-i18n="s.gel">Alongamento em gel</option>
+          <option value="Banho em gel" data-i18n="s.bath">Banho em gel</option>
+          <option value="Fibra de vidro" data-i18n="s.fiber">Fibra de vidro</option>
           <option value="Gel na tips" data-i18n="s.tips">Gel na tips</option>
           <option value="Francesinha" data-i18n="s.french">Francesinha</option>
           <option value="Nail art" data-i18n="s.art">Nail art</option>
@@ -259,7 +280,14 @@
       'hero.eyebrow':'Nail Designer · Joinville / SC · Brazil',
       'hero.lead':'Gel nails with a delicate finish, long shapes and hand-painted nail art: from classic French tips to glitter and rhinestones.',
       'hero.cta':'Book an appointment',
-      's.gel':'Gel extensions','s.tips':'Gel on tips','s.french':'French tips','s.art':'Nail art','s.encap':'Encapsulated nails','s.strass':'Rhinestones &amp; glitter','s.maint':'Maintenance',
+      's.fiber':'Fiberglass nails',
+      'svc.d8':'A technique that uses fiberglass strands sealed with gel to extend the nails, for strength, durability and a natural look. Ideal for weak or bitten nails.',
+      'w5.t':'Blue with glitter and rhinestones',
+      'w5.d':'An almond set in shades of blue: glitter ombré, blue French tips and an accent nail with fine white lines, finished with rhinestones at the base.',
+      'w5.l1':'Shape: almond',
+      'w5.l2':'Finish: glitter ombré and blue French',
+      'w5.l3':'Details: white lines, rhinestones',
+      's.gel':'Gel extensions','s.bath':'Gel overlay','s.tips':'Gel on tips','s.french':'French tips','s.art':'Nail art','s.encap':'Encapsulated nails','s.strass':'Rhinestones &amp; glitter','s.maint':'Maintenance',
       'about.eyebrow':'About',
       'about.title':'From Venezuela to Joinville, brush in hand.',
       'about.p1':'Victoria Yendis is a Venezuelan nail designer based in Joinville, Brazil. Her work blends gel extension technique with a feminine, detail-driven eye: nude and pink tones, well-built curves and decorations planned nail by nail.',
@@ -273,6 +301,7 @@
       'svc.d4':'Gold leaf, dried flowers and glitter sealed inside the gel for a translucent effect.',
       'svc.h5':'Rhinestones &amp; embellishments',
       'svc.d5':'Stones and sparkle applied with precision, from a subtle accent to a full party set.',
+      'svc.d7':'Adds firmness to natural nails, leaving them stronger, aligned and with an even finish. Ideal if you want to strengthen without extending, keeping a clean, well-groomed look.',
       'svc.d6':'Regular extension maintenance to keep structure, shine and natural nail health.',
       'work.eyebrow':'Portfolio','work.title':'Featured work','work.date':'Mar 2025','work.pub':'Posted on',
       'w1.t':'Nude almond with encapsulated gold',
@@ -298,7 +327,14 @@
       'hero.eyebrow':'Nail Designer · Joinville / SC · Brasil',
       'hero.lead':'Uñas en gel con acabado delicado, formas alargadas y nail art hecho a mano: desde la francesa clásica hasta el glitter y la pedrería.',
       'hero.cta':'Reservar cita',
-      's.gel':'Extensiones en gel','s.tips':'Gel sobre tips','s.french':'Francesa','s.art':'Nail art','s.encap':'Encapsuladas','s.strass':'Strass y glitter','s.maint':'Mantenimiento',
+      's.fiber':'Uñas de fibra de vidrio',
+      'svc.d8':'Técnica que usa hilos de fibra sellados con gel para alargar las uñas, con resistencia, durabilidad y aspecto natural. Ideal para uñas débiles o mordidas.',
+      'w5.t':'Azul con glitter y strass',
+      'w5.d':'Set almendra en tonos azules: degradado con glitter, francesa azul y una uña de acento con líneas blancas finas, terminada con strass en la base.',
+      'w5.l1':'Forma: almendra',
+      'w5.l2':'Acabado: degradado con glitter y francesa azul',
+      'w5.l3':'Detalles: líneas blancas, strass',
+      's.gel':'Extensiones en gel','s.bath':'Baño de gel','s.tips':'Gel sobre tips','s.french':'Francesa','s.art':'Nail art','s.encap':'Encapsuladas','s.strass':'Strass y glitter','s.maint':'Mantenimiento',
       'about.eyebrow':'Sobre mí',
       'about.title':'De Venezuela a Joinville, con el pincel en la mano.',
       'about.p1':'Victoria Yendis es una nail designer venezolana radicada en Joinville, Brasil. Su trabajo une la técnica de extensiones en gel con una mirada femenina y detallista: tonos nude y rosados, curvaturas bien construidas y decoraciones pensadas uña por uña.',
@@ -312,6 +348,7 @@
       'svc.d4':'Pan de oro, flores secas y glitter sellados dentro del gel, con efecto translúcido.',
       'svc.h5':'Strass y aplicaciones',
       'svc.d5':'Pedrería y puntos de luz aplicados con precisión, desde un detalle discreto hasta un set de fiesta.',
+      'svc.d7':'Aporta más firmeza a las uñas naturales, dejándolas más resistentes, alineadas y con un acabado uniforme. Ideal para quien quiere fortalecer sin alargar, manteniendo un look clean y bien cuidado.',
       'svc.d6':'Mantenimiento periódico de las extensiones para conservar la estructura, el brillo y la salud de la uña natural.',
       'work.eyebrow':'Portafolio','work.title':'Trabajos destacados','work.date':'Mar 2025','work.pub':'Publicado en',
       'w1.t':'Almendra nude con encapsulado',
